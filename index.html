@@ -109,20 +109,22 @@ mask-image:radial-gradient(circle,transparent 56%,#000 64%,#000 76%,transparent 
 opacity:.9;animation:bbRim 18s linear infinite;pointer-events:none}
 .bb-gloss{position:absolute;left:13%;top:9%;width:46%;height:33%;border-radius:50%;background:linear-gradient(158deg,#ffffffd6,#ffffff2e 48%,transparent 72%);transform:rotate(-18deg);opacity:.9;pointer-events:none}
 .bb-caustic{position:absolute;left:21%;bottom:5%;width:58%;height:31%;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,#93fff0c4,#3fe0c040 46%,transparent 74%);mix-blend-mode:screen;opacity:.95;pointer-events:none}
-.bb-eye{position:absolute;top:41%;width:10px;height:15px;border-radius:7px;background:linear-gradient(180deg,#fff,#e6fffa);box-shadow:0 0 10px #d8fffb,0 0 20px #7ff7e88c;transform:translate(var(--ex,0px),var(--ey,0px));transition:height .12s ease,width .12s ease}
-.bb-eye.l{left:30%}
-.bb-eye.r{right:30%}
-.bb-orb.blink .bb-eye{animation:none!important;height:2px;box-shadow:0 0 6px #d8fffb}
-.bb-orb.squint .bb-eye{height:9px;width:12px}
-.bb-orb.talk .bb-eye{animation:bbEyeTalk .4s ease-in-out infinite}
-.bb-orb.talk .bb-eye.r{animation-delay:.08s}
+.bb-eye{position:absolute;top:43%;width:8px;height:13px;border-radius:9px 9px 8px 8px;background:radial-gradient(ellipse at 50% 26%,#ffffff 0%,#f2fffd 42%,#bdf3e8 100%);box-shadow:inset 0 -2px 3px #7fd9c8a6,inset 0 2px 2px #fff,0 0 7px #d8fffb,0 0 15px #7ff7e88c;transform:translate(var(--ex,0px),var(--ey,0px)) scaleY(1);transform-origin:50% 55%;transition:transform .09s ease}
+.bb-eye.l{left:31%}
+.bb-eye.r{right:31%}
+.bb-eye:after{content:"";position:absolute;left:22%;top:16%;width:34%;height:26%;border-radius:50%;background:#fff;box-shadow:0 0 4px #fff}
+.bb-orb.blink .bb-eye{animation:none!important;transform:translate(var(--ex,0px),var(--ey,0px)) scaleY(.06)!important;box-shadow:0 0 5px #d8fffb}
+.bb-orb.squint .bb-eye{transform:translate(var(--ex,0px),var(--ey,0px)) scaleY(.62) scaleX(1.06)}
+.bb-orb.talk .bb-eye{animation:bbEyeTalk .42s ease-in-out infinite}
+.bb-orb.talk .bb-eye.r{animation-delay:.09s}
+.bb-orb.blink.talk .bb-eye{animation:none!important}
 .bb-orb.talk{box-shadow:inset 0 -16px 24px #000000c4,inset 0 10px 18px #7df7e033,inset 0 0 0 1px #ffffff1f,0 20px 34px -14px #000000d9,0 0 34px #35e0c07a,0 0 80px #35e0c040}
 .bb-spark{position:absolute;width:3px;height:3px;border-radius:50%;background:#c8fff6;box-shadow:0 0 7px #c8fff6;opacity:0;animation:bbSpark 5.6s ease-in-out infinite;pointer-events:none}
 .bb-spark.s1{left:6%;top:30%}
 .bb-spark.s2{right:4%;top:56%;animation-delay:1.9s}
 .bb-spark.s3{left:28%;bottom:6%;animation-delay:3.4s}
-.bb-tour-bubble{position:relative;flex:1 1 auto;min-width:0;background:linear-gradient(180deg,rgba(18,25,27,.985),rgba(11,16,18,.99));border:1px solid #8de6c240;border-radius:22px;padding:13px 16px;box-shadow:0 18px 40px #000000b8,inset 0 1px #ffffff1a;animation:bbBubIn .3s ease-out both}
-.bb-tour-bubble:before{content:"";position:absolute;left:-7px;bottom:26px;width:14px;height:14px;background:#0e1416;border-left:1px solid #8de6c240;border-bottom:1px solid #8de6c240;transform:rotate(45deg);border-radius:0 0 0 3px}
+.bb-tour-bubble{position:relative;flex:1 1 auto;min-width:0;background:#0f1517;border:1px solid #8de6c24d;border-radius:22px;padding:13px 16px;box-shadow:0 18px 40px #000000b8,inset 0 1px #ffffff1a;animation:bbBubIn .3s ease-out both}
+.bb-tour-bubble:before{content:"";position:absolute;left:-7px;bottom:26px;width:14px;height:14px;background:#0f1517;border-left:1px solid #8de6c24d;border-bottom:1px solid #8de6c24d;transform:rotate(45deg);border-radius:0 0 0 3px}
 .bb-tour-in .bb-orbwrap,.bb-tour-in .bb-tour-bubble{animation:bbTourIn .44s cubic-bezier(.34,1.56,.64,1) both}
 .bb-tour-out{animation:bbTourOut .24s ease-in both;pointer-events:none}
 .bb-tour-bubble[dir=rtl]{text-align:right}
@@ -141,7 +143,7 @@ opacity:.9;animation:bbRim 18s linear infinite;pointer-events:none}
 @keyframes bbBob{0%,100%{transform:translateY(0) scale(1,1)}25%{transform:translateY(-6px) scale(.985,1.022)}50%{transform:translateY(-9px) scale(1.022,.972)}75%{transform:translateY(-5px) scale(.99,1.014)}}
 @keyframes bbShad{0%,100%{transform:scale(1);opacity:.72}50%{transform:scale(.84);opacity:.46}}
 @keyframes bbRim{to{transform:rotate(360deg)}}
-@keyframes bbEyeTalk{0%,100%{transform:translate(var(--ex,0px),var(--ey,0px)) scaleY(1)}50%{transform:translate(var(--ex,0px),var(--ey,0px)) scaleY(1.34)}}
+@keyframes bbEyeTalk{0%,100%{transform:translate(var(--ex,0px),var(--ey,0px)) scaleY(1)}50%{transform:translate(var(--ex,0px),var(--ey,0px)) scaleY(1.18)}}
 @keyframes bbSpark{0%{opacity:0;transform:translate(0,0) scale(.5)}16%{opacity:.95}62%{opacity:0;transform:translate(-10px,-18px) scale(1.15)}100%{opacity:0}}
 @keyframes bbBubIn{from{opacity:0;transform:translateY(6px) scale(.97)}to{opacity:1;transform:none}}
 @keyframes bbTourIn{0%{opacity:0;transform:scale(.72) translateY(12px)}62%{opacity:1;transform:scale(1.06) translateY(-3px)}100%{opacity:1;transform:scale(1) translateY(0)}}
@@ -412,12 +414,13 @@ var old=posRef.current;
 if(old&&!old.plain&&old.look&&next.look&&old.look.x===next.look.x&&old.look.y===next.look.y&&old.top===next.top&&old.left===next.left&&old.above===next.above&&old.tail===next.tail&&old.ring.top===next.ring.top&&old.ring.left===next.ring.left&&old.ring.width===next.ring.width&&old.ring.height===next.ring.height)return;
 var ocx=next.left+54,ocy=next.top+(b.offsetHeight||170)-58;
 var tcx=r.left+r.width/2,tcy=r.top+r.height/2;
-next.look={x:Math.round(Math.max(-3,Math.min(3,(tcx-ocx)/60))*10)/10,y:Math.round(Math.max(-2.5,Math.min(2.5,(tcy-ocy)/60))*10)/10};
+var ly=(tcy-ocy)/60;if(ly>0.4)ly=ly*1.6;
+next.look={x:Math.round(Math.max(-3,Math.min(3,(tcx-ocx)/60))*10)/10,y:Math.round(Math.max(-3,Math.min(4.5,ly))*10)/10};
 posRef.current=next;setPos(next)};
 var schedule=function(){var tries=0;var run=function(){var el=pick(steps[i].sel);if(!el&&steps[i].sel&&tries++<12)return setTimeout(run,140);
 if(el&&el.scrollIntoView)el.scrollIntoView({block:"center",behavior:"smooth"});setTimeout(layout,260)};run()};
 (0,s.useEffect)(function(){var dead=false,t1=null,t2=null;
-function loop(){t1=setTimeout(function(){if(dead)return;setBlink(true);t2=setTimeout(function(){if(dead)return;setBlink(false);loop()},115)},1700+Math.random()*2600)}
+function loop(){t1=setTimeout(function(){if(dead)return;setBlink(true);t2=setTimeout(function(){if(dead)return;setBlink(false);loop()},125)},1700+Math.random()*2600)}
 loop();return function(){dead=true;clearTimeout(t1);clearTimeout(t2)}},[]);
 (0,s.useEffect)(function(){schedule()},[i]);
 (0,s.useEffect)(function(){var on=function(){layout()};window.addEventListener("resize",on);window.addEventListener("scroll",on,true);var t=setInterval(layout,1200);
