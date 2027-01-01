@@ -255,12 +255,15 @@ opacity:.9;animation:bbRim 18s linear infinite;pointer-events:none}
 .bb-tour-bubble[dir=rtl] .bb-tour-row small{margin-right:0;margin-left:auto;direction:ltr;unicode-bidi:embed;white-space:nowrap;flex:none;min-width:48px;text-align:left}
 .bb-tour-nav{display:flex;align-items:center;gap:8px;direction:ltr;margin:0 0 8px}
 .bb-tour-nav .bb-tour-back{margin-right:auto}
+.bb-tour-row{flex-wrap:wrap;row-gap:8px}
+@media(max-width:430px){.bb-tour-ar{font-size:14px!important;line-height:1.7!important}}
 .bb-tour-back,.bb-tour-close{display:inline-grid;place-items:center;width:34px;height:34px;padding:0;border-radius:999px;background:#ffffff14;border:1px solid #ffffff2e;color:#eef1f5;cursor:pointer;flex:none}
 .bb-tour-back:hover,.bb-tour-close:hover{background:#ffffff26}
 .bb-tour-back:active,.bb-tour-close:active{transform:scale(.94)}
 .bb-tour-back:focus-visible,.bb-tour-close:focus-visible{outline:2px solid #8de6c6;outline-offset:2px}
 .bb-tour-btns{display:flex!important;gap:8px!important;flex:none!important;direction:rtl}
 .bb-tour-btns .bb-cta,.bb-tour-btns .bb-ghost{width:auto!important;margin:0!important;padding:9px 16px!important;font-size:13px!important;box-shadow:none!important;white-space:nowrap}
+.bb-tour-btns .bb-cta,.bb-tour-btns .bb-ghost{padding:9px 11px!important;font-size:12.5px!important}
 .bb-tour-plain .bb-tour-bubble:before{display:none}
 .bb-ticker{overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none!important;-webkit-overflow-scrolling:touch!important;mask-image:none!important}
 .bb-ticker::-webkit-scrollbar{display:none!important}
@@ -1278,14 +1281,14 @@ function BBSideBubble(open){return s.default.createElement("button",{className:"
 function BBTour(p){
 var steps=[
 {page:"dash",sel:null,voice:"tour2/a1.mp3",text:"أهلاً! أنا Bubble، دليلك في بلو بيرد. هلف معاك الموقع كله في دقيقة، وتطلع فاهم كل زرار فيه."},
-{page:"dash",sel:".bb-card.xp",voice:"tour2/a2.mp3",text:"دي صفحتك. الكوينز، والـ XP، والـ streak بتاعك. الكارت الكبير ده مستواك، وكل ما تذاكر أكتر البلورة بتكبر."},
-{page:"dash",sel:".bb-sg .bb-sgcard",scroll:1,voice:"tour2/a3.mp3",text:"فوق دي المواد بتاعتك. دوس على أي مادة وهتدخل على الأسئلة بتاعتها."},
-{page:"practice",sel:'.bb-mtabs button[title="Study"], .bb-rail button[title="Study"]',voice:"tour2/a4.mp3",text:"Study: اختار مادة، وبعدين كويز سريع أو mock exam. ٨١٩ سؤال من محاضراتك كلها."},
+{page:"dash",sel:".bb-card.xp",scroll:1,voice:"tour2/a2.mp3",text:"دي صفحتك. الكوينز، والـ XP، والـ streak بتاعك. الكارت الكبير ده مستواك، وكل ما تذاكر أكتر البلورة بتكبر."},
+{page:"dash",sel:".bb-sg",scroll:1,voice:"tour2/a3.mp3",text:"فوق دي المواد بتاعتك. دوس على أي مادة وهتدخل على الأسئلة بتاعتها."},
+{page:"practice",sel:'.bb-mtabs button[title="Study"], .bb-rail button[title="Study"]',scroll:1,voice:"tour2/a4.mp3",text:"Study: اختار مادة، وبعدين كويز سريع أو mock exam. ٨١٩ سؤال من محاضراتك كلها."},
 {page:"practice",sel:".bb-qb-primary",scroll:1,voice:null,text:"من هنا بتبني الكويز: اختار المادة والمحاضرات، وبعدين دوس «Build the exam». كل إجابة صح بتاخد عليها كوين."},
-{page:"dash",sel:".bb-bd-achrow, .bb-side .bb-item.st",voice:"tour2/a6.mp3",text:"خلي بالك من الـ streak. تدخل كل يوم وتحل، يزيد. وتسيبه، يرجع من الأول."},
-{page:"board",sel:'.bb-mtabs button[title="Leaderboard"], .bb-rail button[title="Leaderboard"]',voice:"tour2/a7.mp3",text:"الليدربورد: الكلاس كله مرتب بالكوينز. اللي فوق ده اللي بيذاكر أكتر منك، فخد مكانه."},
-{page:"library",sel:'.bb-mtabs button[title="Library"], .bb-rail button[title="Library"]',voice:"tour2/a8.mp3",text:"المكتبة فيها المحاضرات والريكوردنجات كلها. تسمع، وتحمّل، ولو انت أدمن ترفع كمان."},
-{page:"me",sel:'.bb-mtabs button[title="Me"], .bb-rail button[title="Me"]',voice:"tour2/a9.mp3",text:"في Me فيه المتجر. بتصرف الكوينز على هينتس ودروع وألوان الاسم، واللبس بيتغير من الوردروم."},
+{page:"dash",sel:".bb-bd-achrow, .bb-side .bb-item.st",scroll:1,voice:"tour2/a6.mp3",text:"خلي بالك من الـ streak. تدخل كل يوم وتحل، يزيد. وتسيبه، يرجع من الأول."},
+{page:"board",sel:'.bb-mtabs button[title="Leaderboard"], .bb-rail button[title="Leaderboard"]',scroll:1,voice:"tour2/a7.mp3",text:"الليدربورد: الكلاس كله مرتب بالكوينز. اللي فوق ده اللي بيذاكر أكتر منك، فخد مكانه."},
+{page:"library",sel:'.bb-mtabs button[title="Library"], .bb-rail button[title="Library"]',scroll:1,voice:"tour2/a8.mp3",text:"المكتبة فيها المحاضرات والريكوردنجات كلها. تسمع، وتحمّل، ولو انت أدمن ترفع كمان."},
+{page:"me",sel:'.bb-mtabs button[title="Me"], .bb-rail button[title="Me"]',scroll:1,voice:"tour2/a9.mp3",text:"في Me فيه المتجر. بتصرف الكوينز على هينتس ودروع وألوان الاسم، واللبس بيتغير من الوردروم."},
 {page:"me",sel:null,voice:"tour2/a10.mp3",text:"خلاص كده، بقيت عارف كل حاجة. يلا ذاكر بقه، ومتنساش ترجع بكرة عشان الـ streak."}
 ];
 var iS=(0,s.useState)(0),i=iS[0],setI=iS[1],
@@ -1325,9 +1328,19 @@ var tcx=r.left+r.width/2,tcy=r.top+r.height/2;
 var ly=(tcy-ocy)/60;if(ly>0.4)ly=ly*1.6;
 next.look={x:Math.round(Math.max(-3,Math.min(3,(tcx-ocx)/60))*10)/10,y:Math.round(Math.max(-3,Math.min(4.5,ly))*10)/10};
 posRef.current=next;setPos(next)};
+var stepRef=(0,s.useRef)(0);stepRef.current=i;
+var fit=function(){if(stepRef.current!==i)return;var el=pick(steps[i].sel)||pickAny(steps[i].sel),b=bubRef.current;
+if(!el||!b)return;var ar=b.querySelector(".bb-tour-ar");if(!ar)return;
+ar.style.maxHeight="";ar.style.overflowY="";
+var r=el.getBoundingClientRect(),vh=window.innerHeight,bh=b.offsetHeight||170,m=14;
+if(r.bottom+16+bh+m<=vh||r.top-16-bh>=m)return;
+window.scrollBy(0,Math.round(r.top-m));
+r=el.getBoundingClientRect();
+if(r.bottom+16+bh+m>vh&&r.top-16-bh<m){var trim=b.offsetHeight-Math.max(120,Math.round(r.top-16-m));
+if(trim>0){ar.style.maxHeight=Math.max(48,ar.offsetHeight-trim)+"px";ar.style.overflowY="auto"}}};
 var schedule=function(){var tries=0;var run=function(){var el=pick(steps[i].sel);if(!el&&steps[i].scroll)el=pickAny(steps[i].sel);
 if(!el&&steps[i].sel&&tries++<12)return setTimeout(run,140);
-if(el&&el.scrollIntoView)el.scrollIntoView({block:"center",behavior:"smooth"});setTimeout(layout,260)};run()};
+if(el&&el.scrollIntoView)el.scrollIntoView({block:"center",behavior:"smooth"});setTimeout(layout,260);[420,900,1500].forEach(function(t){setTimeout(function(){fit();setTimeout(layout,300)},t)})};run()};
 (0,s.useEffect)(function(){var dead=false,t1=null,t2=null;
 function loop(){t1=setTimeout(function(){if(dead)return;setBlink(true);t2=setTimeout(function(){if(dead)return;setBlink(false);loop()},125)},1700+Math.random()*2600)}
 loop();return function(){dead=true;clearTimeout(t1);clearTimeout(t2)}},[]);
