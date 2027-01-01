@@ -170,8 +170,8 @@
 .bb-searchhit small{display:block;margin-top:4px;color:#9a9aa2;font-size:11px}
 .bb-searchnote{color:#9a9aa2;font-size:12px;line-height:1.5;margin:6px 2px}
 
-.bb-topbar{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:10px;padding:10px 2px;margin:-6px 0 6px;background:linear-gradient(180deg,rgba(18,16,20,.97),rgba(18,16,20,.82));backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.07)}
-.bb-topbar b{font-size:14px;letter-spacing:.01em}
+.bb-topbar{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:4px;padding:4px 0 5px;margin:-6px 0 8px;background:linear-gradient(180deg,#121014fa,#121014e8 62%,#12101400);backdrop-filter:blur(6px);border:0}
+.bb-topbar b{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#9a9aa2}
 .bb-topback{display:grid;place-items:center;width:34px;height:34px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#e8e8ee;cursor:pointer;padding:0}
 .bb-topback:active{background:rgba(255,255,255,.16)}
 .bb-empty{display:block;padding:6px 2px 2px}
@@ -189,6 +189,8 @@
 .bb .bb-searchfield svg{flex:none}
 .bb .bb-searchhit{background:#211e26!important;border:1px solid rgba(255,255,255,.14)!important;padding:12px 34px 12px 14px!important;position:relative!important}
 .bb .bb-searchhit:after{content:"";position:absolute;right:15px;top:50%;width:7px;height:7px;border-right:2px solid #8b8b93;border-bottom:2px solid #8b8b93;transform:translateY(-50%) rotate(-45deg)}
+.bb .bb-topback{width:24px!important;height:24px!important;min-width:24px!important;border-radius:7px!important;background:transparent!important;border:0!important;box-shadow:none!important;color:#c9c9d2!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;padding:0!important;margin:0!important}
+.bb .bb-topback svg{width:15px!important;height:15px!important}
 </style>
 
 <style id="bb-tap-css">
@@ -296,6 +298,7 @@ var BB_PALETTE = ["#8de6c6", "#ffd24a", "#ff8fa3", "#8fb8ff", "#c9a6ff", "#ff9f5
 var BB_ICON_FILE = { freeze: "streak" };
 
 function BBIcon(p) {
+ return s.default.createElement("span", { className: "ic" }, s.default.createElement(BBSvg, { n: "shop:" + p.sku, size:30 }));
  var file = "shop/" + (BB_ICON_FILE[p.sku] || p.sku) + ".svg";
  return s.default.createElement("span", { className: "ic" },
   s.default.createElement("img", {
@@ -427,7 +430,7 @@ function BBShop(p) {
    return s.default.createElement("div", { key: it.sku, className: "bb-shopitem" + (st ? " owned" : "") },
     s.default.createElement(BBIcon, { sku: it.sku }),
     s.default.createElement("b", null, it.label),
-    s.default.createElement("small", null, it.blurb),
+    (it.blurb && String(it.blurb).trim().length > 2 ? s.default.createElement("small", null, it.blurb) : null),
     st && s.default.createElement("small", { className: "bb-shopstat" }, st),
     s.default.createElement("div", { className: "pr" },
      s.default.createElement("em", null, it.sku === "gift" ? "you choose" : (it.sku === "color" && shop.name_color ? "free" : "\u{1FA99} " + price)),
@@ -503,7 +506,7 @@ function BBQuizPage(p){
    s.default.createElement("section",{className:"bb-qb-sub"},
     s.default.createElement("h2",{className:"bb-qb-h"},"Library"),
     S.map(function(m){return s.default.createElement("button",{key:m.id,className:"bb-qb-subcard"+(sub===m.id?" on":""),onClick:function(){choose(m.id)}},
-      s.default.createElement("span",{className:"ic"},m.icon),
+      s.default.createElement("span",{className:"ic"},s.default.createElement(BBSvg,{n:m.id,size:16})),
       s.default.createElement("span",{className:"grow"},s.default.createElement("b",null,m.name),s.default.createElement("small",null,lecs(m.id).length," lectures · ",total(m.id)," questions")),
       s.default.createElement("i",null,"›"))})),
    s.default.createElement("section",{className:"bb-qb-lect"},
@@ -563,7 +566,7 @@ s.default.createElement("small",{className:"bb-shopstat"},status(it)))})));
 }
 
 function BBSvg(p){
- var k=p&&p.n||"",sz=p&&p.size||18;
+ var k=String(p&&p.n||"").replace(/^shop:/,""),sz=p&&p.size||18;
  var A={width:sz,height:sz,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:1.7,strokeLinecap:"round",strokeLinejoin:"round","aria-hidden":"true",focusable:"false"};
  var D={
   anatomy:"M12 20s-6-3.6-6-8.4A3.6 3.6 0 0 1 12 9a3.6 3.6 0 0 1 6 2.6C18 16.4 12 20 12 20z M7.5 6.5h9",
@@ -573,8 +576,20 @@ function BBSvg(p){
   physiology:"M9 4a3 3 0 0 1 5.7 1.3A3 3 0 0 1 18 8.6a3 3 0 0 1-.6 4.4A3 3 0 0 1 14 17a3 3 0 0 1-4 0 3 3 0 0 1-3.4-4A3 3 0 0 1 6 8.6 3 3 0 0 1 9 4z M12 8v6M9.5 11h5",
   management:"M4 19V9M10 19V5M16 19v-7M22 19H2",
   bulb:"M9.5 18h5M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.9v.2h5v-.2c0-.8.4-1.5 1-1.9A6 6 0 0 0 12 3z",
+  hint:"M9.5 18h5M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.9v.2h5v-.2c0-.8.4-1.5 1-1.9A6 6 0 0 0 12 3z",
   search:"M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4",
-  back:"M15 5l-7 7 7 7"
+  back:"M15 5l-7 7 7 7",
+  shield:"M12 3l7 3v5.5c0 4.2-2.9 7.4-7 8.5-4.1-1.1-7-4.3-7-8.5V6l7-3z",
+  golden:"M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.7l5.9-.8L12 3.5z",
+  coin2:"M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 8v8M9.5 10.2h3.2a1.8 1.8 0 0 1 0 3.6H9.5M9.5 13.8h4.2",
+  xp2:"M13 2L4 14h6l-1 8 9-12h-6l1-8zM19 4l2 2M21 4l-2 2",
+  freeze:"M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9M12 6.5l-2.2-2M12 6.5l2.2-2M12 17.5l-2.2 2M12 17.5l2.2 2",
+  ghost:"M12 3a6 6 0 0 0-6 6v11l3-2 3 2 3-2 3 2V9a6 6 0 0 0-6-6zM10 10h.01M14 10h.01",
+  color:"M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.1 0-1 .8-1.7 1.8-1.7H16a5 5 0 0 0 5-5c0-4-4-7.3-9-7.3zM7.5 11h.01M10 7.5h.01M14.5 7.5h.01",
+  username:"M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM15 12a3 3 0 1 0-3 3c1.7 0 3-1.3 3-3v1.5c0 .8.7 1.5 1.5 1.5S18 14.3 18 13.5V12",
+  level:"M12 20V5M6 11l6-6 6 6",
+  luck:"M12 3l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 8.3l5-.7L12 3zM12 15.5V21",
+  gift:"M4 10h16v10H4zM4 10V7.5h16V10M12 7.5V20M12 7.5S10.5 3 8.5 4.2 9.5 7.5 12 7.5zM12 7.5s1.5-4.5 3.5-3.3S14.5 7.5 12 7.5z"
  };
  var d=D[k]||D.management;
  return s.default.createElement("svg",A,s.default.createElement("path",{d:d}));
