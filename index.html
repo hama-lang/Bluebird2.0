@@ -258,6 +258,7 @@ opacity:.9;animation:bbRim 18s linear infinite;pointer-events:none}
 .bb-tour-nav .bb-tour-back{margin-right:auto}
 .bb-tour-row{flex-wrap:wrap;row-gap:8px}
 @media(max-width:430px){.bb-tour-ar{font-size:14px!important;line-height:1.7!important}}
+@media(max-width:360px){.bb-orbwrap{width:56px;height:60px}.bb-orb{width:52px;height:52px}.bb-eye{width:6px;height:10px}}
 .bb-tour-back,.bb-tour-close{display:inline-grid;place-items:center;width:34px;height:34px;padding:0;border-radius:999px;background:#ffffff14;border:1px solid #ffffff2e;color:#eef1f5;cursor:pointer;flex:none}
 .bb-tour-back:hover,.bb-tour-close:hover{background:#ffffff26}
 .bb-tour-back:active,.bb-tour-close:active{transform:scale(.94)}
@@ -1292,9 +1293,9 @@ var steps=[
 {page:"practice",sel:'.bb-mtabs button[title="Study"], .bb-rail button[title="Study"]',scroll:1,voice:"tour2/a4.mp3",text:"Study: اختار مادة، وبعدين كويز سريع أو mock exam. ٨١٩ سؤال من محاضراتك كلها."},
 {page:"practice",sel:".bb-qb-primary",scroll:1,voice:null,text:"من هنا اختار المادة والمحاضرات، ودوس «Build the exam»."},
 {page:"dash",sel:".bb-card.xp .bb-hchips span:last-child, .bb-side .bb-item.st",scroll:1,voice:"tour2/a6.mp3",text:"خلي بالك من الـ streak. تدخل كل يوم وتحل، يزيد. وتسيبه، يرجع من الأول."},
-{page:"board",sel:'.bb-mtabs button[title="Leaderboard"], .bb-rail button[title="Leaderboard"]',scroll:1,voice:"tour2/a7.mp3",text:"الليدربورد: الكلاس كله مرتب بالكوينز. اللي فوق ده اللي بيذاكر أكتر منك، فخد مكانه."},
-{page:"library",sel:'.bb-mtabs button[title="Library"], .bb-rail button[title="Library"]',scroll:1,voice:"tour2/a8.mp3",text:"المكتبة فيها المحاضرات والريكوردنجات كلها. تسمع، وتحمّل، ولو انت أدمن ترفع كمان."},
-{page:"me",sel:'.bb-mtabs button[title="Me"], .bb-rail button[title="Me"]',scroll:1,voice:"tour2/a9.mp3",text:"في Me فيه المتجر. بتصرف الكوينز على هينتس ودروع وألوان الاسم، واللبس بيتغير من الوردروم."},
+{page:"board",sel:'.bb-lrow, .bb-empty',scroll:1,voice:"tour2/a7.mp3",text:"الليدربورد: الكلاس كله مرتب بالكوينز. اللي فوق ده اللي بيذاكر أكتر منك، فخد مكانه."},
+{page:"library",sel:'.bb-list .bb-card',scroll:1,voice:"tour2/a8.mp3",text:"المكتبة فيها المحاضرات والريكوردنجات كلها. تسمع، وتحمّل، ولو انت أدمن ترفع كمان."},
+{page:"me",sel:'.bb-metile[data-tour="shop"]',scroll:1,voice:"tour2/a9.mp3",text:"في Me فيه المتجر. بتصرف الكوينز على هينتس ودروع وألوان الاسم، واللبس بيتغير من الوردروم."},
 {page:"me",sel:null,voice:"tour2/a10.mp3",text:"خلاص كده، بقيت عارف كل حاجة. يلا ذاكر بقه، ومتنساش ترجع بكرة عشان الـ streak."}
 ];
 var iS=(0,s.useState)(0),i=iS[0],setI=iS[1],
@@ -1342,7 +1343,7 @@ var r=el.getBoundingClientRect(),vh=window.innerHeight,bh=b.offsetHeight||170,m=
 if(r.bottom+16+bh+m<=vh||r.top-16-bh>=m)return;
 window.scrollBy(0,Math.round(r.top-m));
 r=el.getBoundingClientRect();
-if(r.bottom+16+bh+m>vh&&r.top-16-bh<m){var trim=b.offsetHeight-Math.max(120,Math.round(r.top-16-m));
+if(r.bottom+16+bh+m>vh&&r.top-16-bh<m){var room=Math.max(120,Math.round(Math.max(vh-r.bottom-16-m,r.top-16-m)));var trim=b.offsetHeight-room;
 if(trim>0){ar.style.maxHeight=Math.max(48,ar.offsetHeight-trim)+"px";ar.style.overflowY="auto"}}};
 var schedule=function(){var tries=0;var run=function(){var el=pick(steps[i].sel);if(!el&&steps[i].scroll)el=pickAny(steps[i].sel);
 if(!el&&steps[i].sel&&tries++<12)return setTimeout(run,140);
